@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>AI Debate Hub</title>
+    <link rel="stylesheet" href="./sidepanel.css" />
+  </head>
+  <body>
+    <main class="app-shell">
+      <header class="app-header">
+        <div>
+          <h1>AI Debate Hub</h1>
+          <p>Ask once. Watch AIs debate.</p>
+        </div>
+        <span class="brand-mark" aria-hidden="true">ADH</span>
+      </header>
+
+      <p class="login-note">请先在浏览器中登录 ChatGPT / Gemini / Claude</p>
+      <p id="statusLine" class="status-line" role="status"></p>
+
+      <section class="prompt-block" aria-labelledby="promptLabel">
+        <label id="promptLabel" for="promptInput">Question</label>
+        <textarea id="promptInput" rows="7" placeholder="Ask all selected providers..."></textarea>
+      </section>
+
+      <section class="control-block" aria-label="Provider selection">
+        <div class="section-heading">Providers</div>
+        <div id="providerControls" class="provider-controls"></div>
+      </section>
+
+      <section class="control-block" aria-label="Mode selection">
+        <div class="section-heading">Mode</div>
+        <div class="mode-controls">
+          <label>
+            <input type="radio" name="mode" value="quick_compare" />
+            <span>quick_compare</span>
+          </label>
+          <label>
+            <input type="radio" name="mode" value="judge_mode" />
+            <span>judge_mode</span>
+          </label>
+          <label>
+            <input type="radio" name="mode" value="debate_mode" />
+            <span>debate_mode</span>
+          </label>
+        </div>
+        <p id="debateNotice" class="mode-notice" hidden>debate_mode coming soon.</p>
+      </section>
+
+      <div class="actions">
+        <button id="runButton" class="primary-button" type="button">Run</button>
+        <button id="openTabsButton" type="button">Open Tabs</button>
+        <button id="clearButton" type="button">Clear</button>
+      </div>
+
+      <section aria-labelledby="resultsHeading">
+        <h2 id="resultsHeading">Results</h2>
+        <div id="resultsGrid" class="results-grid"></div>
+      </section>
+
+      <section id="judgeSection" class="judge-section" aria-labelledby="judgeHeading" hidden>
+        <h2 id="judgeHeading">Judge Verdict</h2>
+        <dl class="judge-list">
+          <dt>consensus</dt>
+          <dd id="judgeConsensus"></dd>
+          <dt>disagreement</dt>
+          <dd id="judgeDisagreement"></dd>
+          <dt>winner</dt>
+          <dd id="judgeWinner"></dd>
+          <dt>finalAnswer</dt>
+          <dd id="judgeFinalAnswer"></dd>
+          <dt>risks</dt>
+          <dd id="judgeRisks"></dd>
+        </dl>
+      </section>
+    </main>
+
+    <script type="module" src="./sidepanel.js"></script>
+  </body>
+</html>
